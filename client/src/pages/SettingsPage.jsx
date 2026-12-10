@@ -15,10 +15,14 @@ function ProfileSection() {
           <h2 id="profile-title">Profile</h2>
         </div>
       </div>
-      <UnavailableNotice title="Profile service unavailable">
-        Profile details cannot be loaded or saved yet. The backend does not
-        provide an authenticated current-user profile API, so no user
-        information is displayed and no changes can be submitted.
+      <UnavailableNotice title="Current-user profile API — PR #192 pending merge">
+        PR #192 proposes GET /api/v1/users/me, but it is open and is not
+        available on the current main branch. This page does not fetch or
+        display user information until that API is available.
+      </UnavailableNotice>
+      <UnavailableNotice title="Profile editing and avatar support unavailable">
+        The current backend has no profile-update API, bio or avatar fields, or
+        avatar-upload API. Profile changes and uploads are not available.
       </UnavailableNotice>
     </section>
   );
@@ -34,10 +38,21 @@ function AccountSection() {
           <h2 id="account-title">Account settings</h2>
         </div>
       </div>
-      <UnavailableNotice title="Account information unavailable">
-        Account status cannot be retrieved for the current user yet. Password
-        changes, account deactivation, and deletion are not offered because no
-        supporting account APIs are available.
+      <UnavailableNotice title="Password change — PR #115 pending backend reconciliation">
+        PR #115 proposes password changes, but it is open and unavailable on
+        current main. Its endpoint still needs reconciliation with the shared
+        authentication middleware and versioned API route before it can be
+        integrated.
+      </UnavailableNotice>
+      <UnavailableNotice title="Account deactivation — PR #88 pending merge">
+        PR #88 proposes POST /api/v1/users/me/deactivate with explicit
+        confirmation, but it is open and unavailable on current main. No
+        deactivation action is offered here.
+      </UnavailableNotice>
+      <UnavailableNotice title="Account status unavailable">
+        The current-user API proposed in PR #192 returns only id, name, and
+        email, so it does not provide account status. Account status cannot be
+        displayed until the backend exposes it.
       </UnavailableNotice>
     </section>
   );
